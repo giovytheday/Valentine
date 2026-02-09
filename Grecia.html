@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi San Valentín? ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #fff0f3;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            z-index: 100;
+        }
+
+        /* --- ETAPA 1 Y 2: La Pregunta y la Persecución --- */
+
+        #mainGifContainer {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        #bigHeartMinion {
+            width: 350px;
+            max-width: 90%;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        #rowsContainer {
+            width: 100%;
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .gif-row {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: nowrap;
+            overflow: hidden;
+        }
+
+        .row-gif {
+            width: 110px;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .btn-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            min-height: 150px;
+            width: 100%;
+            z-index: 100;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 15px 45px;
+            font-size: 22px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        #noBtn {
+            background-color: #8a8a8a;
+            color: white;
+            border: none;
+            padding: 15px 45px;
+            font-size: 22px;
+            border-radius: 50px;
+            cursor: pointer;
+            position: relative;
+            transition: left 0.5s ease, top 0.5s ease;
+        }
+
+        /* --- ETAPA 3: Pantalla de Éxito (Muro de GIFs + Texto) --- */
+
+        #successScreen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 200;
+        }
+
+        .celebration-bg-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            grid-auto-rows: 1fr;
+            gap: 0;
+            z-index: 1;
+        }
+
+        .celebration-bg-grid img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .text-overlay-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6); 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .success-text-main {
+            font-size: 3.2rem;
+            color: white;
+            margin: 0;
+            font-weight: bold;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.8);
+            line-height: 1.2;
+        }
+
+        .success-text-sub {
+            font-size: 1.8rem;
+            color: #ffe6e6;
+            margin-top: 20px;
+            font-weight: normal;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="mainUI">
+        <h1 id="headerText">¿Quieres ser mi San Valentín?</h1>
+        
+        <div id="mainGifContainer">
+            <img id="bigHeartMinion" src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExZjhpYml2NHc4OW5vM2R4NjJ2aHJ4cm1rdmludWRhdGUyeDMybnV1bCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/vDhDcIEmShbUI/giphy.gif" alt="Minion Corazón">
+        </div>
+
+        <div id="rowsContainer"></div>
+
+        <div class="btn-wrapper">
+            <button id="yesBtn">SÍ</button>
+            <button id="noBtn">NO</button>
+        </div>
+    </div>
+
+    <div id="successScreen">
+        <div class="celebration-bg-grid">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOXNxMjhtZ254ZHFmMWR2NDZyaWsyMzB4NndvMWFzcXJ4dWlsazdoZSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/Cl4mSaLfJC9TzCeHTT/giphy.gif">
+            <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExMjhtdGh2bGRmc20wYzZwYXd3Znhjbml4bnRnMjU5OWZ1aWtwaDNtNCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/gaS0ex2BtbyvnhRW1s/giphy.gif">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaGVycm10Nmh3bWw1M2R6ZmZ5dzZqY2N1MGk1ZW94bHdtMG0zbHJocSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/U2nN0ridM4lXy/giphy.gif">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZDI1NDl6Yzg5aHEwNDU1aDJneThsbDV0dmhxZzE1ZGc3Y2JlMzIxeCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/X5jBK75e04uDS/giphy.gif">
+            <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3d3Fxbnl6ZmJzYXp2Ymtndm14amh4amxlcWs3aGkxYjRhMjJ2MTFuMyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/F6Ipw1zPzkQ7e/giphy.gif">
+            <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3cGhnamJlaDlnY3o5emM0cDBvNG9lODV2YjRqaWptN3lwY2J2bmVpbiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/1qq40c4QMGfaE/giphy.gif">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdzlhOGN5N2Z4ZmU3d3pyN2dreGQ4Yjl2Ymt2d2JyNnJvdzd1OXJtZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/6nWhy3ulBL7GSCvKw6/giphy.gif">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdzlhOGN5N2Z4ZmU3d3pyN2dreGQ4Yjl2Ymt2d2JyNnJvdzd1OXJtZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/fSvqyvXn1M3btN8sDh/giphy.gif">
+            <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3NGF6OHlhdGZjcTVxb3NkZHR5MGx2aGYwa2tsdG9sNTN3bm00cnlqcSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/Fbj7lIkDbwNLa/giphy.gif">
+            <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3NGF6OHlhdGZjcTVxb3NkZHR5MGx2aGYwa2tsdG9sNTN3bm00cnlqcSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/ff0dv4KMGxjna/giphy.gif">
+            <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3NGF6OHlhdGZjcTVxb3NkZHR5MGx2aGYwa2tsdG9sNTN3bm00cnlqcSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/CBvjuhJncUt6U/giphy.gif">
+            <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3dTdpcXN0cDJhZm1pMGM4ZHAwNTYwb2l3aGx1a2xneGI5aDAydTJicyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/ihz27OL3Uo2o8/giphy.gif">
+            <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3eG10MGt4dXVsOGdqZDNtZXJhbmZlOXB6M3dsdWxzajlydGR1Y2hzcCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/12mwXD0A6E87L2/giphy.gif">
+            <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3cXVhNHpmcWtobHZvdXFhbDlscGtubzhkZWt4Z2F5eHY3eWdueW1oMyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/YNFqVxJqimq2WVBajM/giphy.gif">
+            <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3djk0andhMGJmbjhweHdieW1raG9qdnFiYWxjYzhwOTRhcHV6YmJlMCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/w5hxjeMfKLf0Y/giphy.gif">
+        </div>
+        <div class="text-overlay-container">
+            <h1 class="success-text-main">Gracias mi GechiBuu<br>TE AMO mi amor ❤️</h1>
+            <h2 class="success-text-sub">nos vemos este 14 de Febrero</h2>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const headerText = document.getElementById('headerText');
+        const mainGifContainer = document.getElementById('mainGifContainer');
+        const rowsContainer = document.getElementById('rowsContainer');
+        const mainUI = document.getElementById('mainUI');
+        const successScreen = document.getElementById('successScreen');
+
+        const sadGifs = [
+            "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExd2p3bGJya2tpZ2w2dmN6eDRjcWFxNzdkMWg5dHR5MDhnZzlsdHd2diZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/kNSeTs31XBZ3G/giphy.gif",
+            "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMnliaHpmZW82Zmtqc25temF5ajUwcWVyc3piYWw1cmRmZml6Z2E4MiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/dJYoOVAWf2QkU/giphy.gif",
+            "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMnliaHpmZW82Zmtqc25temF5ajUwcWVyc3piYWw1cmRmZml6Z2E4MiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/aNFT7eG2rIKK715uLk/giphy.gif",
+            "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMnliaHpmZW82Zmtqc25temF5ajUwcWVyc3piYWw1cmRmZml6Z2E4MiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/pq2pU6B2Ht3pu/giphy.gif",
+            "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3NGF6OHlhdGZjcTVxb3NkZHR5MGx2aGYwa2tsdG9sNTN3bm00cnlqcSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/OazoCyXHeGyDm/giphy.gif",
+            "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNGY0bnVuaG56bmsya3N4Zm92NW9qeTY3eXlvYjhzYjBjZDc4NDg1MiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/ch1pcRhEb0c1y/giphy.gif",
+            "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3MXlscW1zZm0xdG0zemo5OTR5bGVxdjhwZmp3c3E4dXNtcTI3ZGE5aCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/vyd0ejuc0PsDS/giphy.gif"
+        ];
+        
+        let yesSize = 22;
+        let interactionCount = 0;
+
+        const addGifRow = () => {
+            const row = document.createElement('div');
+            row.className = 'gif-row';
+            const count = Math.floor(window.innerWidth / 120); 
+            const currentGif = sadGifs[(interactionCount - 1) % sadGifs.length];
+
+            for (let i = 0; i < count; i++) {
+                const img = document.createElement('img');
+                img.src = currentGif;
+                img.className = 'row-gif';
+                row.appendChild(img);
+            }
+            rowsContainer.appendChild(row);
+        };
+
+        const handleNoInteraction = () => {
+            interactionCount++;
+            if (interactionCount === 1) {
+                mainGifContainer.style.display = 'none';
+                rowsContainer.style.display = 'flex';
+                noBtn.style.position = 'absolute';
+            }
+            addGifRow();
+            
+            noBtn.style.left = Math.random() * (window.innerWidth - noBtn.offsetWidth) + 'px';
+            noBtn.style.top = Math.random() * (window.innerHeight - noBtn.offsetHeight) + 'px';
+
+            yesSize += 35;
+            yesBtn.style.fontSize = yesSize + 'px';
+            yesBtn.style.padding = (yesSize / 2) + 'px ' + yesSize + 'px';
+            headerText.innerText = "¿Segura? voy a tar tishte ;(";
+        };
+
+        noBtn.addEventListener('mouseover', handleNoInteraction);
+        noBtn.addEventListener('click', handleNoInteraction);
+
+        yesBtn.addEventListener('click', () => {
+            mainUI.style.display = 'none';
+            successScreen.style.display = 'block';
+            window.scrollTo(0,0);
+        });
+    </script>
+</body>
+</html>
